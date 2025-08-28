@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Landing - Stock Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .landing {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      max-width: 600px;
+      animation: fadeIn 1s ease-in-out;
+    }
+    .landing h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .landing p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      padding: 15px 30px;
+      background: white;
+      color: #007bff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #0056b3;
+      color: white;
+    }
+    footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #eee;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="landing">
+    <h1> Stock Management System</h1>
+    <p>Effortlessly manage inventory, sales, and reports in one platform.</p>
+    <button class="btn" onclick="enterSystem()">Get Started</button>
+    <footer>
+      &copy; 2025 Stock Management System. All Rights Reserved.
+    </footer>
+  </div>
+
+  <script>
+    // JS for landing button
+    function enterSystem() {
+      window.location.href = "home.html"; // go to homepage
+    }
+  </script>
+</body>
+</html>

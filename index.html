@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home - Stock Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #333; }
+    header { background: #007bff; color: white; padding: 20px; text-align: center; }
+    header h1 { margin: 0; font-size: 26px; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: white; padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .card h2 { margin: 10px 0; font-size: 20px; color: #007bff; }
+    .card p { font-size: 14px; margin-bottom: 15px; }
+    .card button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+    .card button:hover { background: #0056b3; }
+    footer { text-align: center; padding: 15px; background: #eee; margin-top: 30px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<nav style="background: #d11ee1; padding: 10px">
+      <a href="home.html" style="color: white; margin-right: 15px">Home</a>
+      <a href="index.html" style="color: white; margin-right: 15px">Login</a>
+      <a href="landing.html" style="color: white; margin-right: 15px">Dashboard</a>
+      <a href="login.html" style="color: white; margin-right: 15px">Admin</a>
+      <a href="pj.html" style="color: white; margin-right: 15px">Workers</a>
+      <a href="register.html" style="color: white; margin-right: 15px">Users</a>
+      <a href="reports.html" style="color: white; margin-right:15px">Users</a>
+      <a href="sales.html"style="color: white; margin-right: 15px">Users</a>
+      <a href="settings.html" style="color: white; margin-right: 15px">Users</a>
+      <a href="sl.html" style="color: white; margin-right: 15px">Users</a>
+      <a href="dashboard.html" style="color: white; margin-right:15px">Users</a>
+        >Products</a
+      >
+      <a href="invent.html" style="color: white; margin-right: 15px"
+        >Inventory</a
+      >
+      <a href="todo.html" style="color: white; margin-right: 15px">To-Do</a>
+      <a href="cart.html" style="color: white; margin-right: 15px">Cart</a>
+      <a href="attend.html" style="color: white; margin-right: 15px"
+        >Attendance</a
+      >
+      <a href="surv.html" style="color: white; margin-right: 15px">Survey</a>
+    </nav>
+
+  
+  
+  <header>
+    <h1> Stock Management System</h1>
+    <p id="greeting">Welcome, manage your business with ease</p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card" data-link="inventory.html">
+        <h2>Inventory</h2>
+        <p>Track and manage all your stock items with quantities and pricing.</p>
+        <button>Go to Inventory</button>
+      </div>
+
+      <div class="card" data-link="sales.html">
+        <h2>Sales</h2>
+        <p>Record sales and keep track of daily transactions.</p>
+        <button>Go to Sales</button>
+      </div>
+
+      <div class="card" data-link="reports.html">
+        <h2>Reports</h2>
+        <p>Generate financial and stock reports instantly.</p>
+        <button>Go to Reports</button>
+      </div>
+
+      <div class="card" data-link="settings.html">
+        <h2>Settings</h2>
+        <p>Customize system settings and user preferences.</p>
+        <button>Go to Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Stock Management System. All Rights Reserved.
+  </footer>
+
+  <script>
+    const greeting = document.getElementById("greeting");
+    const hour = new Date().getHours();
+    greeting.textContent = hour < 12 ? "Good Morning ! Manage your stock with ease."
+      : hour < 18 ? "Good Afternoon ! Keep track of your business."
+      : "Good Evening ! Review your stock today.";
+
+    document.querySelectorAll(".card").forEach(card => {
+      const link = card.getAttribute("data-link");
+      card.addEventListener("click", () => { window.location.href = link; });
+    });
+
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("mouseenter", () => { card.style.boxShadow = "0 12px 30px rgba(0,123,255,0.4)"; });
+      card.addEventListener("mouseleave", () => { card.style.boxShadow = "0 5px 15px rgba(0,0,0,0.1)"; });
+    });
+  </script>
+</body>
+</html>

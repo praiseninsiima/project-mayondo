@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Inventory Page (with Modal Edit)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 10px;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            cursor: pointer;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        tfoot td {
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .danger {
+            background: #dc3545;
+        }
+
+        .danger:hover {
+            background: #b02a37;
+        }
+
+        .muted {
+            background: #6c757d;
+        }
+
+        .muted:hover {
+            background: #565e64;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .modal-content input {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+
+        @keyframes fadeIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>><nav style="background: #d11ee1; padding: 10px">
+      <a href="home.html" style="color: white; margin-right: 15px">Home</a>
+      <a href="index.html" style="color: white; margin-right: 15px">Login</a>
+      <a href="dash.html" style="color: white; margin-right: 15px">Dashboard</a>
+      <a href="admin.html" style="color: white; margin-right: 15px">Admin</a>
+      <a href="wk.html" style="color: white; margin-right: 15px">Workers</a>
+      <a href="user.html" style="color: white; margin-right: 15px">Users</a>
+      <a href="sales.html" style="color: white; margin-right: 15px">Sales</a>
+      <a href="product.html" style="color: white; margin-right: 15px"
+        >Products</a
+      >
+      <a href="invent.html" style="color: white; margin-right: 15px"
+        >Inventory</a
+      >
+      <a href="todo.html" style="color: white; margin-right: 15px">To-Do</a>
+      <a href="cart.html" style="color: white; margin-right: 15px">Cart</a>
+      <a href="attend.html" style="color: white; margin-right: 15px"
+        >Attendance</a
+      >
+      <a href="surv.html" style="color: white; margin-right: 15px">Survey</a>
+    </nav>
+    <div class="container">
+        <h1>Inventory Management</h1>
+
+        <div class="grid">
+            <input type="text" id="productName" placeholder="Product Name" />
+            <input type="number" id="productQty" placeholder="Quantity" min="1" />
+            <input type="number" id="productPrice" placeholder="Amount (Unit Price in UGX)" min="0" step="1" />
+            <button onclick="addItem()">Add Item</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price (UGX)</th>
+                    <th>Total (UGX)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Grand Total</td>
+                    <td id="grandTotal">UGX 0</td>
+                    <td class="actions">
+                        <button class="muted" onclick="clearForm()">Clear Form</button>
+                        <button class="danger" onclick="clearAll()">Clear All</button>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- Modal for editing -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h2>Edit Item</h2>
+            <input type="text" id="editName" placeholder="Product Name" />
+            <input type="number" id="editQty" placeholder="Quantity" min="1" />
+            <input type="number" id="editPrice" placeholder="Amount (UGX)" min="0" />
+            <div class="modal-buttons">
+                <button class="muted" onclick="closeModal()">Cancel</button>
+                <button onclick="saveEdit()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fmtUGX = new Intl.NumberFormat('en-UG', { style: 'currency', currency: 'UGX', maximumFractionDigits: 0 });
+        let inventory = JSON.parse(localStorage.getItem("inventory")) || [];
+        let currentEditIndex = null;
+
+        function save() { localStorage.setItem("inventory", JSON.stringify(inventory)); }
+        function lineTotal(item) { return item.qty * item.price; }
+        function grandTotal() { return inventory.reduce((s, it) => s + lineTotal(it), 0); }
+
+        function renderTable() {
+            const tbody = document.getElementById("inventoryTable");
+            tbody.innerHTML = "";
+            inventory.forEach((item, index) => {
+                tbody.innerHTML += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.qty}</td>
+            <td>${fmtUGX.format(item.price)}</td>
+            <td>${fmtUGX.format(lineTotal(item))}</td>
+            <td class="actions">
+              <button onclick="openModal(${index})">Edit</button>
+              <button class="danger" onclick="deleteItem(${index})">Delete</button>
+            </td>
+          </tr>`;
+            });
+            document.getElementById("grandTotal").textContent = fmtUGX.format(grandTotal());
+        }
+
+        function addItem() {
+            const name = document.getElementById("productName").value.trim();
+            const qty = parseInt(document.getElementById("productQty").value);
+            const price = parseFloat(document.getElementById("productPrice").value);
+            if (!name || qty <= 0 || price < 0 || isNaN(qty) || isNaN(price)) return alert("Invalid values");
+
+            inventory.push({ name, qty, price });
+            save(); renderTable(); clearForm();
+        }
+
+        function deleteItem(index) { inventory.splice(index, 1); save(); renderTable(); }
+        function clearForm() { document.getElementById("productName").value = document.getElementById("productQty").value = document.getElementById("productPrice").value = ""; }
+        function clearAll() { if (confirm("Clear all items?")) { inventory = []; save(); renderTable(); } }
+
+        // Modal functions
+        function openModal(index) {
+            currentEditIndex = index;
+            const item = inventory[index];
+            document.getElementById("editName").value = item.name;
+            document.getElementById("editQty").value = item.qty;
+            document.getElementById("editPrice").value = item.price;
+            document.getElementById("editModal").style.display = "flex";
+        }
+        function closeModal() { document.getElementById("editModal").style.display = "none"; }
+        function saveEdit() {
+            const newName = document.getElementById("editName").value.trim();
+            const newQty = parseInt(document.getElementById("editQty").value);
+            const newPrice = parseFloat(document.getElementById("editPrice").value);
+            if (!newName || newQty <= 0 || newPrice < 0 || isNaN(newQty) || isNaN(newPrice)) return alert("Invalid input");
+
+            inventory[currentEditIndex] = { name: newName, qty: newQty, price: newPrice };
+            save(); renderTable(); closeModal();
+        }
+
+        renderTable();
+    </script>
+</body>
+
+</html>
